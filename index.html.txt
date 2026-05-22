@@ -1,0 +1,1244 @@
+<!doctype html>
+<html lang="el">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>X-elixi - Εργοθεραπεία για Παιδιά</title>
+  <style>
+/* ==========================================
+   X-ELIXI OCCUPATIONAL THERAPY WEBSITE
+   Styles for Navigation, Pages, and Components
+   ========================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background-color: #f9f9f9;
+}
+
+html, body {
+  height: 100%;
+  width: 100%;
+}
+
+/* ==========================================
+   NAVIGATION BAR
+   ========================================== */
+
+.navbar {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: bold;
+  color: white;
+  letter-spacing: 1px;
+}
+
+.nav-menu {
+  display: flex;
+  list-style: none;
+  gap: 2rem;
+  align-items: center;
+}
+
+.nav-link {
+  color: white;
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  transition: background-color 0.3s ease;
+}
+
+.nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: rgba(0, 0, 0, 0.9);
+  list-style: none;
+  min-width: 250px;
+  border-radius: 4px;
+  margin-top: 0.5rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.dropdown:hover .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu li {
+  padding: 0;
+}
+
+.dropdown-menu a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 0.75rem 1.5rem;
+  transition: background-color 0.3s ease;
+}
+
+.dropdown-menu a:hover {
+  background-color: rgba(102, 126, 234, 0.7);
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background-color: white;
+  border-radius: 2px;
+  transition: 0.3s ease;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+
+@media (max-width: 768px) {
+  .nav-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    flex-direction: column;
+    gap: 0;
+    padding: 1rem 0;
+  }
+
+  .nav-menu.active {
+    display: flex;
+  }
+
+  .nav-menu li {
+    width: 100%;
+  }
+
+  .nav-link {
+    display: block;
+    padding: 1rem 2rem;
+    border-radius: 0;
+  }
+
+  .hamburger {
+    display: flex;
+  }
+
+  .dropdown-menu {
+    position: static;
+    display: none;
+    background: rgba(0, 0, 0, 0.7);
+    margin-top: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .dropdown.active .dropdown-menu {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+/* ==========================================
+   MAIN CONTENT
+   ========================================== */
+
+main {
+  min-height: calc(100vh - 200px);
+}
+
+.page {
+  display: none;
+  animation: fadeIn 0.5s ease;
+}
+
+.page.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ==========================================
+   HERO SECTION
+   ========================================== */
+
+.hero {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.7) 0%, rgba(118, 75, 162, 0.7) 100%), url('https://i.imgur.com/1zP9biT.jpeg') center/cover no-repeat;
+  color: white;
+  padding: 4rem 2rem;
+  text-align: center;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-content h1 {
+  font-size: 3.5rem;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.tagline {
+  font-size: 1.8rem;
+  margin-bottom: 1rem;
+  color: #f0f0f0;
+}
+
+.hero-description {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta-button {
+  display: inline-block;
+  background: white;
+  color: #667eea;
+  padding: 0.75rem 2rem;
+  font-size: 1rem;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.cta-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================
+   SERVICES PREVIEW
+   ========================================== */
+
+.services-preview {
+  padding: 3rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.services-preview h2 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  color: #333;
+}
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.service-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: left;
+}
+
+.service-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.service-card h3 {
+  color: #667eea;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.service-card a {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.service-card a:hover {
+  color: #764ba2;
+}
+
+/* ==========================================
+   ABOUT PREVIEW
+   ========================================== */
+
+.about-preview {
+  background: white;
+  padding: 3rem 2rem;
+  max-width: 1200px;
+  margin: 2rem auto 0;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.about-preview h2 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  color: #333;
+}
+
+.about-preview p {
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  color: #666;
+}
+
+.learn-more-btn {
+  display: inline-block;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 0.75rem 2rem;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.learn-more-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================
+   PAGE HEADER
+   ========================================== */
+
+.page-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 3rem 2rem;
+  text-align: center;
+}
+
+.page-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.page-header p {
+  font-size: 1.1rem;
+  color: #f0f0f0;
+}
+
+/* ==========================================
+   TEAM SECTION
+   ========================================== */
+
+.team-section {
+  padding: 3rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.team-section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  color: #333;
+}
+
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+}
+
+.team-member {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.team-member:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+}
+
+.member-avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin: 0 auto 1rem;
+}
+
+.team-member h3 {
+  font-size: 1.3rem;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.team-member .position {
+  color: #667eea;
+  font-weight: bold;
+  margin-bottom: 1rem;
+}
+
+.team-member .bio {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+/* ==========================================
+   VISION & MISSION SECTION
+   ========================================== */
+
+.vision-section {
+  padding: 3rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.vision-section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  color: #333;
+}
+
+.vision-mission-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.vision-box,
+.mission-box {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border-left: 5px solid #667eea;
+}
+
+.vision-box h3,
+.mission-box h3 {
+  color: #667eea;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.vision-box p,
+.mission-box p {
+  color: #666;
+  line-height: 1.8;
+}
+
+/* ==========================================
+   VALUES SECTION
+   ========================================== */
+
+.values-section {
+  background: #f5f5f5;
+  padding: 2rem;
+  border-radius: 8px;
+  margin-top: 2rem;
+}
+
+.values-section h3 {
+  font-size: 1.8rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  color: #333;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+}
+
+.value-item {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.value-item h4 {
+  color: #667eea;
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.value-item p {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+/* ==========================================
+   QUALIFICATIONS SECTION
+   ========================================== */
+
+.qualifications-section {
+  padding: 3rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.qualifications-section h2 {
+  font-size: 2.5rem;
+  margin-bottom: 2rem;
+  text-align: center;
+  color: #333;
+}
+
+.qualifications-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.qualification-card {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.qualification-card h3 {
+  color: #667eea;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.qualification-card ul {
+  list-style: none;
+  padding-left: 0;
+}
+
+.qualification-card li {
+  padding: 0.5rem 0;
+  color: #666;
+  padding-left: 1.5rem;
+  position: relative;
+}
+
+.qualification-card li:before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: #667eea;
+  font-weight: bold;
+}
+
+/* ==========================================
+   SERVICE DETAIL SECTION
+   ========================================== */
+
+.service-detail {
+  padding: 3rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.service-detail h2 {
+  font-size: 2.5rem;
+  color: #333;
+  margin-bottom: 1rem;
+}
+
+.service-intro {
+  font-size: 1.1rem;
+  color: #666;
+  margin-bottom: 2rem;
+  max-width: 800px;
+}
+
+.service-highlights {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.highlight {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.highlight h3 {
+  color: #667eea;
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+.highlight p {
+  color: #666;
+}
+
+.service-conditions {
+  background: #f5f5f5;
+  padding: 2rem;
+  border-radius: 8px;
+  margin-top: 2rem;
+}
+
+.service-conditions h3 {
+  color: #333;
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.service-conditions ul {
+  list-style: none;
+  padding-left: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.service-conditions li {
+  padding: 0.75rem 0;
+  color: #666;
+  padding-left: 1.5rem;
+  position: relative;
+}
+
+.service-conditions li:before {
+  content: "→";
+  position: absolute;
+  left: 0;
+  color: #667eea;
+  font-weight: bold;
+}
+
+.service-cta {
+  padding: 3rem 2rem;
+  text-align: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  margin-top: 3rem;
+  border-radius: 8px;
+}
+
+.service-cta h2 {
+  color: white;
+  margin-bottom: 2rem;
+}
+
+.cta-button-large {
+  display: inline-block;
+  background: white;
+  color: #667eea;
+  padding: 1rem 2.5rem;
+  font-size: 1.1rem;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.cta-button-large:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================
+   CONTACT PAGE
+   ========================================== */
+
+.contact-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  padding: 3rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.contact-form-section {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.contact-form-section h2 {
+  color: #333;
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 0.5rem;
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border-color 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 5px rgba(102, 126, 234, 0.3);
+}
+
+.submit-btn {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.submit-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+}
+
+.form-note {
+  padding: 1rem;
+  border-radius: 4px;
+  text-align: center;
+  font-weight: 500;
+}
+
+.form-note.error {
+  background: #fee;
+  color: #c33;
+  border: 1px solid #fcc;
+}
+
+.form-note.success {
+  background: #efe;
+  color: #3c3;
+  border: 1px solid #cfc;
+}
+
+.contact-info-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.contact-info-section h2 {
+  color: #333;
+  font-size: 1.8rem;
+}
+
+.info-block {
+  background: white;
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.info-block h3 {
+  color: #667eea;
+  margin-bottom: 0.5rem;
+}
+
+.info-block p {
+  color: #666;
+  line-height: 1.8;
+}
+
+.info-block a {
+  color: #667eea;
+  text-decoration: none;
+}
+
+.info-block a:hover {
+  text-decoration: underline;
+}
+
+.map-section {
+  padding: 3rem 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.map-section h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  color: #333;
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+
+.footer {
+  background: #333;
+  color: white;
+  text-align: center;
+  padding: 2rem;
+  margin-top: 3rem;
+}
+
+.footer-content p {
+  margin: 0.5rem 0;
+  font-size: 0.95rem;
+}
+
+/* ==========================================
+   RESPONSIVE ADJUSTMENTS
+   ========================================== */
+
+@media (max-width: 768px) {
+  .hero-content h1 {
+    font-size: 2.5rem;
+  }
+
+  .tagline {
+    font-size: 1.3rem;
+  }
+
+  .hero-description {
+    font-size: 1rem;
+  }
+
+  .services-preview h2,
+  .team-section h2,
+  .vision-section h2,
+  .qualifications-section h2,
+  .service-detail h2 {
+    font-size: 2rem;
+  }
+
+  .contact-container {
+    grid-template-columns: 1fr;
+  }
+
+  .page-header h1 {
+    font-size: 2rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .nav-container {
+    padding: 1rem;
+  }
+
+  .logo {
+    font-size: 1.3rem;
+  }
+
+  .hero-content h1 {
+    font-size: 2rem;
+  }
+
+  .tagline {
+    font-size: 1rem;
+  }
+
+  .services-preview h2,
+  .team-section h2,
+  .vision-section h2,
+  .qualifications-section h2,
+  .service-detail h2 {
+    font-size: 1.5rem;
+  }
+
+  .services-grid,
+  .team-grid,
+  .values-grid,
+  .qualifications-content,
+  .service-highlights {
+    grid-template-columns: 1fr;
+  }
+}
+  </style>
+  <script src="https://cdn.tailwindcss.com/3.4.17" type="text/javascript"></script>
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js" type="text/javascript"></script>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body>
+  <!-- Navigation -->
+  <nav class="navbar">
+   <div class="nav-container">
+    <div class="logo">
+     X-elixi
+    </div>
+    <ul class="nav-menu">
+     <li><a href="#home" class="nav-link">Αρχική</a></li>
+     <li class="dropdown"><a href="#about" class="nav-link">Σχετικά με εμάς <span>▼</span></a>
+      <ul class="dropdown-menu">
+       <li><a href="#team">Η Ομάδα μας</a></li>
+       <li><a href="#vision">Όραμα &amp; Αποστολή</a></li>
+       <li><a href="#qualifications">Προσόντα</a></li>
+      </ul></li>
+     <li class="dropdown"><a href="#services" class="nav-link">Υπηρεσίες <span>▼</span></a>
+      <ul class="dropdown-menu">
+       <li><a href="#pediatric">Παιδική Εργοθεραπεία</a></li>
+       <li><a href="#rehabilitation">Αποκατάσταση</a></li>
+      </ul></li>
+     <li><a href="#contact" class="nav-link">Επικοινωνία</a></li>
+    </ul>
+    <div class="hamburger">
+     <span></span> <span></span> <span></span>
+    </div>
+   </div>
+  </nav><!-- Main Content -->
+  <main>
+   <!-- HOME PAGE -->
+   <section id="home" class="page active">
+    <div class="hero">
+     <div class="hero-content">
+      <h1>X-elixi</h1>
+      <p class="tagline">Μετατρέποντας τη Θεραπεία σε Παιχνίδι</p>
+      <p class="hero-description">Ολόπλευρη ανάπτυξη παιδιών μέσα από δημιουργική εργοθεραπεία</p><a href="#contact" class="cta-button">Επικοινωνήστε μαζί μας</a>
+     </div>
+    </div>
+    <section class="services-preview">
+     <h2>Οι Υπηρεσίες μας</h2>
+     <div class="services-grid">
+      <div class="service-card">
+       <h3>Παιδική Εργοθεραπεία</h3>
+       <p>Ανάπτυξη κινητικών, αισθητηριακών και κοινωνικών δεξιοτήτων παιδιών.</p><a href="#pediatric">Μάθε περισσότερα →</a>
+      </div>
+      <div class="service-card">
+       <h3>Αποκατάσταση</h3>
+       <p>Θεραπευτικές παρεμβάσεις για ανάκαμψη και ανάπτυξη λειτουργικότητας.</p><a href="#rehabilitation">Μάθε περισσότερα →</a>
+      </div>
+     </div>
+    </section>
+    <section class="about-preview">
+     <h2>Η X-elixi</h2>
+     <p>Είμαστε μια ολοκληρωμένη κλινική εργοθεραπείας που εστιάζει στην ολόπλευρη ανάπτυξη των παιδιών. Η ομάδα μας αποτελείται από έμπειρους εργοθεραπευτές που πιστεύουν ότι η θεραπεία πρέπει να είναι διασκεδαστική και αποτελεσματική.</p><a href="#about" class="learn-more-btn">Γνωρίστε την ομάδα μας</a>
+    </section>
+   </section><!-- ABOUT PAGE -->
+   <section id="about" class="page">
+    <div class="page-header">
+     <h1>Σχετικά με εμάς</h1>
+    </div><!-- Team Section -->
+    <section id="team" class="team-section">
+     <h2>Η Ομάδα μας</h2>
+     <div class="team-grid">
+      <div class="team-member">
+       <div class="member-avatar">
+        ΧΣ
+       </div>
+       <h3>Δρ Χριστίνα Σοκόλη</h3>
+       <p class="position">Διευθύντρια</p>
+       <p class="bio">Ειδικευμένη εργοθεραπεύτρια με εκτεταμένη εμπειρία στη παιδική εργοθεραπεία.</p>
+      </div>
+      <div class="team-member">
+       <div class="member-avatar">
+        ΡΑ
+       </div>
+       <h3>Ρασίντ Αμάλ</h3>
+       <p class="position">Υποδιευθυντής</p>
+       <p class="bio">Εργοθεραπευτής με ειδίκευση σε θεραπείες αποκατάστασης και κινητικής ανάπτυξης.</p>
+      </div>
+      <div class="team-member">
+       <div class="member-avatar">
+        ΠΕ
+       </div>
+       <h3>Πέτρος Έργος</h3>
+       <p class="position">Εργοθεραπευτής</p>
+       <p class="bio">Εργοθεραπευτής με εξειδίκευση σε αισθητηριακές διαταραχές και κινητική ανάπτυξη.</p>
+      </div>
+      <div class="team-member">
+       <div class="member-avatar">
+        ΣΕ
+       </div>
+       <h3>Σοφία Εξελιξάκη</h3>
+       <p class="position">Γραμματέα</p>
+       <p class="bio">Διευθύνει τις διοικητικές εργασίες και τη συνδρομή προς ασθενείς και οικογένειες.</p>
+      </div>
+     </div>
+    </section><!-- Vision & Mission Section -->
+    <section id="vision" class="vision-section">
+     <h2>Όραμα, Αποστολή &amp; Αξίες</h2>
+     <div class="vision-mission-container">
+      <div class="vision-box">
+       <h3>Το Όραμά μας</h3>
+       <p>Όραμά μας είναι να αποτελούμε ένα καταφύγιο εξέλιξης και χαράς για κάθε παιδί. Επιδιώκουμε να χτίζουμε γέφυρες που μετατρέπουν τις δυσκολίες σε δεξιότητες, εξασφαλίζοντας ότι κανένα παιδί δεν θα στερηθεί το δικαίωμα στο παιχνίδι, τη μάθηση και την αυτόνομη ανάπτυξη.</p>
+      </div>
+      <div class="mission-box">
+       <h3>Η Αποστολή μας</h3>
+       <p>Αποστολή μας είναι να στηρίζουμε την ολόπλευρη ανάπτυξη των παιδιών, μετατρέποντας τη θεραπευτική διαδικασία σε ένα ασφαλές και δημιουργικό παιχνίδι. Μέσα από τη στενή συνεργασία με την οικογένεια και το σχολείο, βοηθάμε κάθε παιδί να αναπτύξει τις κινητικές, αισθητηριακές και κοινωνικές του δεξιότητες, ώστε να ανθίσει στο καθημερινό του περιβάλλον.</p>
+      </div>
+     </div>
+     <div class="values-section">
+      <h3>Οι Αξίες μας</h3>
+      <div class="values-grid">
+       <div class="value-item">
+        <h4>🎯 Αριστεία</h4>
+        <p>Δεσμευμένοι στα υψηλότερα πρότυπα επαγγελματικής πρακτικής.</p>
+       </div>
+       <div class="value-item">
+        <h4>❤️ Ευαισθησία</h4>
+        <p>Σεβόμαστε τις ατομικές ανάγκες και τα συναισθήματα κάθε παιδιού.</p>
+       </div>
+       <div class="value-item">
+        <h4>🤝 Συνεργασία</h4>
+        <p>Εργαζόμαστε στενά με οικογένειες, σχολεία και άλλους επαγγελματίες.</p>
+       </div>
+       <div class="value-item">
+        <h4>🌟 Δημιουργικότητα</h4>
+        <p>Χρησιμοποιούμε δημιουργικές και καινοτόμες θεραπευτικές προσεγγίσεις.</p>
+       </div>
+      </div>
+     </div>
+    </section><!-- Qualifications Section -->
+    <section id="qualifications" class="qualifications-section">
+     <h2>Επαγγελματικά Προσόντα &amp; Εμπειρία</h2>
+     <div class="qualifications-content">
+      <div class="qualification-card">
+       <h3>Εκπαίδευση</h3>
+       <ul>
+        <li>Πτυχία Εργοθεραπείας από αναγνωρισμένα πανεπιστήμια</li>
+        <li>Ειδικεύσεις σε Παιδική Εργοθεραπεία</li>
+        <li>Συνεχής επαγγελματική κατάρτιση και σεμινάρια</li>
+       </ul>
+      </div>
+      <div class="qualification-card">
+       <h3>Εμπειρία</h3>
+       <ul>
+        <li>Πάνω από 15 χρόνια εμπειρίας στην εργοθεραπεία</li>
+        <li>Εργασία σε νοσοκομεία, κλινικές και σχολεία</li>
+        <li>Διαχείριση περιπτώσεων παιδιών με διάφορες ανάγκες</li>
+       </ul>
+      </div>
+      <div class="qualification-card">
+       <h3>Πιστοποιήσεις</h3>
+       <ul>
+        <li>Μέλη επαγγελματικών ενώσεων εργοθεραπευτών</li>
+        <li>Εκπαίδευση σε πρακτικές βασισμένες σε στοιχεία</li>
+        <li>Τακτική συμμετοχή σε διεθνείς συνέδρια</li>
+       </ul>
+      </div>
+     </div>
+    </section>
+   </section><!-- SERVICES PAGE -->
+   <section id="services" class="page">
+    <div class="page-header">
+     <h1>Υπηρεσίες</h1>
+     <p>Ανακαλύψτε τις ολοκληρωμένες θεραπευτικές υπηρεσίες μας</p>
+    </div><!-- Pediatric Occupational Therapy -->
+    <section id="pediatric" class="service-detail">
+     <h2>Παιδική Εργοθεραπεία</h2>
+     <p class="service-intro">Η παιδική εργοθεραπεία εστιάζει στην ανάπτυξη των κινητικών, αισθητηριακών και κοινωνικών δεξιοτήτων παιδιών, ώστε να ανθίσουν στις καθημερινές δραστηριότητές τους.</p>
+     <div class="service-highlights">
+      <div class="highlight">
+       <h3>Κινητική Ανάπτυξη</h3>
+       <p>Ενδυνάμωση λεπτών και χοντρών κινητικών δεξιοτήτων μέσω θεραπευτικών παιχνιδιών.</p>
+      </div>
+      <div class="highlight">
+       <h3>Αισθητηριακή Ενσωμάτωση</h3>
+       <p>Βελτίωση της αισθητηριακής επεξεργασίας και ολοκλήρωσης για καθημερινές δραστηριότητες.</p>
+      </div>
+      <div class="highlight">
+       <h3>Κοινωνικές Δεξιότητες</h3>
+       <p>Ανάπτυξη επικοινωνίας, συνεργασίας και κοινωνικής αλληλεπίδρασης.</p>
+      </div>
+      <div class="highlight">
+       <h3>Ανεξαρτησία στις Δραστηριότητες Αυτοφροντίδας</h3>
+       <p>Υποστήριξη στις δεξιότητες καθημερινής ζωής όπως φαγητό, ντύσιμο και υγιεινή.</p>
+      </div>
+     </div>
+     <div class="service-conditions">
+      <h3>Συνθήκες που Αντιμετωπίζουμε</h3>
+      <ul>
+       <li>Καθυστέρηση στη ψυχοκινητική ανάπτυξη</li>
+       <li>Διαταραχές του φάσματος του αυτισμού (ΔΦΑ)</li>
+       <li>Διαταραχές Ελλειμματικής Προσοχής και Υπερκινητικότητας (ΔΕΠΥ)</li>
+       <li>Μαθησιακές δυσκολίες</li>
+       <li>Κινητικές δυσκολίες και καθυστέρηση</li>
+       <li>Αισθητηριακές διαταραχές</li>
+       <li>Προβλήματα συντονισμού</li>
+      </ul>
+     </div>
+    </section><!-- Rehabilitation Section -->
+    <section id="rehabilitation" class="service-detail">
+     <h2>Αποκατάσταση</h2>
+     <p class="service-intro">Παρέχουμε ολοκληρωμένες θεραπευτικές παρεμβάσεις που στοχεύουν στην ανάκαμψη, τη λειτουργικότητα και τη βελτίωση της ποιότητας ζωής.</p>
+     <div class="service-highlights">
+      <div class="highlight">
+       <h3>Φυσική Αποκατάσταση</h3>
+       <p>Θεραπευτικές τεχνικές για ενδυνάμωση και ευλυγισία μετά από τραυματισμό ή χειρουργική επέμβαση.</p>
+      </div>
+      <div class="highlight">
+       <h3>Νευρολογική Αποκατάσταση</h3>
+       <p>Εξειδικευμένες παρεμβάσεις για παιδιά με νευρολογικές συνθήκες.</p>
+      </div>
+      <div class="highlight">
+       <h3>Ορθοπεδική Αποκατάσταση</h3>
+       <p>Υποστήριξη ανάκαμψης και ανάπτυξης λειτουργικότητας μετά από ορθοπεδικές παθήσεις.</p>
+      </div>
+      <div class="highlight">
+       <h3>Προσαρμογή του Περιβάλλοντος</h3>
+       <p>Σύσταση προσαρμογών στο σπίτι και το σχολείο για ανεξαρτησία.</p>
+      </div>
+     </div>
+     <div class="service-conditions">
+      <h3>Περιοχές Ειδίκευσης</h3>
+      <ul>
+       <li>Παραπληγία και τετραπληγία</li>
+       <li>Εγκεφαλική παράλυση</li>
+       <li>Νευρομυϊκές διαταραχές</li>
+       <li>Αποκατάσταση μετά από τραυματισμό</li>
+       <li>Χειρουργική αποκατάσταση</li>
+       <li>Πόνος και περιορισμός κινητικότητας</li>
+       <li>Ισορροπία και πρόληψη πτώσεων</li>
+      </ul>
+     </div>
+    </section>
+    <section class="service-cta">
+     <h2>Θέλετε να μάθετε περισσότερα ή να κλείσετε ραντεβού;</h2><a href="#contact" class="cta-button-large">Επικοινωνήστε μαζί μας</a>
+    </section>
+   </section><!-- CONTACT PAGE -->
+   <section id="contact" class="page">
+    <div class="page-header">
+     <h1>Επικοινωνία</h1>
+     <p>Μπορούμε να σας βοηθήσουμε. Μιλήστε μας!</p>
+    </div>
+    <div class="contact-container">
+     <!-- Contact Form -->
+     <div class="contact-form-section">
+      <h2>Φόρμα Επικοινωνίας</h2>
+      <form id="contact-form" class="contact-form">
+       <div class="form-group">
+        <label for="name">Όνομα *</label> <input type="text" id="name" name="name" required>
+       </div>
+       <div class="form-group">
+        <label for="email">Email *</label> <input type="email" id="email" name="email" required>
+       </div>
+       <div class="form-group">
+        <label for="phone">Τηλέφωνο</label> <input type="tel" id="phone" name="phone">
+       </div>
+       <div class="form-group">
+        <label for="subject">Θέμα *</label> <input type="text" id="subject" name="subject" required>
+       </div>
+       <div class="form-group">
+        <label for="message">Μήνυμα *</label> <textarea id="message" name="message" rows="6" required></textarea>
+       </div><button type="submit" class="submit-btn">Αποστολή Μηνύματος</button>
+       <p class="form-note" id="form-note"></p>
+      </form>
+     </div><!-- Contact Information -->
+     <div class="contact-info-section">
+      <h2>Στοιχεία Επικοινωνίας</h2>
+      <div class="info-block">
+       <h3>📍 Διεύθυνση</h3>
+       <p>Γραμμενιδοπούλου 397Β<br>
+         Γαλάτσι, Αθήνα</p>
+      </div>
+      <div class="info-block">
+       <h3>📞 Τηλέφωνο</h3>
+       <p><a href="tel:+302109998887">210 999 8887</a></p>
+      </div>
+      <div class="info-block">
+       <h3>✉️ Email</h3>
+       <p><a href="mailto:info@xelixi.gr">info@xelixi.gr</a></p>
+      </div>
+      <div class="info-block">
+       <h3>🕐 Ώρες Λειτουργίας</h3>
+       <p>Καθημερινές: 08:00 - 20:00<br>
+         Σάββατο: 08:00 - 14:00<br><em>Κυριακή: Κλειστά</em></p>
+      </div>
+     </div>
+    </div><!-- Google Map -->
+    <section class="map-section">
+     <h2>Βρείτε μας</h2><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.8932652647404!2d23.661223!3d38.044444!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x135ac58c8e2e2e2d%3A0x1234567890!2sGrammenidopoulou%20397B%2C%20Galatsi%20111%2045!5e0!3m2!1sel!2sgr!4v1234567890" width="100%" height="400" style="border:0;" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </section>
+   </section>
+  </main><!-- Footer -->
+  <footer class="footer">
+   <div class="footer-content">
+    <p>© 2024 X-elixi. Όλα τα δικαιώματα διατηρούνται.</p>
+    <p>Γραμμενιδοπούλου 397Β, Γαλάτσι, Αθήνα | 210 999 8887 | info@xelixi.gr</p>
+   </div>
+  </footer>
+  <script src="script.js"></script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9ffea30dea2a240d',t:'MTc3OTQ4MjQzNg=='};var a=document.createElement('script');a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
